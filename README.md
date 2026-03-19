@@ -1,54 +1,65 @@
-# React + TypeScript + Vite
+# Finance Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A minimalist, designer-grade expense tracker built for speed and clarity.**
 
-Currently, two official plugins are available:
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+FinTrack is a sophisticated personal finance dashboard that balances high-performance data management with a premium UI/UX experience. Inspired by the **Vercel** and **Linear** aesthetic, it features a native dark mode, smooth micro-animations, and intuitive financial visualizations.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ✨ Key Features
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+-   **🎯 Precision Tracking** – Effortlessly log income and expenses with a streamlined modal interface.
+-   **🌓 Adaptive Theme** – Native support for Light and Dark modes with system preference detection.
+-   **📊 Visual Insights** – Real-time data visualization using Chart.js (Doughnut & Pie charts).
+-   **🔐 Secure Auth** – JWT-based authentication flow with protected dashboard routes.
+-   **⚡ Performance First** – Built with Vite, Tailwind CSS, and optimized React hooks for zero-lag interactions.
+
+---
+
+
+
+## Tech Stack
+
+-   **Frontend:** React 18 (TypeScript)
+-   **Styling:** Tailwind CSS
+-   **Icons:** Lucide React
+-   **Charts:** Chart.js + React-Chartjs-2
+-   **State & Logic:** Context API for Theme, Axios for API calls
+-   **Backend (Required):** Express.js / Node.js API (running on `localhost:3000`)
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/yourusername/fintrack.git](https://github.com/yourusername/fintrack.git)
+cd fintrack```
+
+### 2. Install dependencies
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Start the development server
+```bash
+npm run dev
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+## Project Structure
+```Plaintext
+src/
+├── components/
+│   ├── ui/             # Reusable atomic components
+│   └── transactions/   # Feature-specific logic (Forms, Lists, Charts)
+├── context/
+│   └── ThemeProvider   # Dark/Light mode logic
+├── pages/
+│   ├── Auth            # Designer-grade Login/Register
+│   └── Home            # The main dashboard
+└── App.tsx             # Route management
 ```
